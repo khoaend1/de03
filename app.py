@@ -10,7 +10,7 @@ PH = "%s" if USE_MYSQL else "?"
 
 PAGE = """<!doctype html><meta charset="utf-8">
 <title>de03 - Users</title>
-<h1>Danh sách users</h1>
+<h1>Danh sách users - de03</h1>
 <form method="post" action="/add">
   <input name="name" placeholder="Tên user" required>
   <button>Thêm</button>
