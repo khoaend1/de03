@@ -10,7 +10,7 @@ PH = "%s" if USE_MYSQL else "?"
 
 PAGE = """<!doctype html><meta charset="utf-8">
 <title>de03 - Users</title>
-<h1>Danh sách users - de03</h1>
+<h1>Danh sách users - de03 ca2 </h1>
 <form method="post" action="/add">
   <input name="name" placeholder="Tên user" required>
   <button>Thêm</button>
@@ -19,7 +19,7 @@ PAGE = """<!doctype html><meta charset="utf-8">
 <tr><th>ID</th><th>Name</th></tr>
 {% for u in users %}<tr><td>{{ u[0] }}</td><td>{{ u[1] }}</td></tr>{% endfor %}
 </table>"""
-
+<p>ca2</p>
 
 def get_db():
     if USE_MYSQL:
