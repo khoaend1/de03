@@ -19,7 +19,7 @@ PAGE = """<!doctype html><meta charset="utf-8">
 <tr><th>ID</th><th>Name</th></tr>
 {% for u in users %}<tr><td>{{ u[0] }}</td><td>{{ u[1] }}</td></tr>{% endfor %}
 </table>"""
-<p>ca2</p>
+
 
 def get_db():
     if USE_MYSQL:
