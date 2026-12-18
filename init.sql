@@ -1,0 +1,6 @@
+SET NAMES utf8mb4;
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL
+) CHARACTER SET utf8mb4;
+INSERT INTO users (name) VALUES ('Nguyễn Văn A'), ('Trần Thị B'), ('Lê Văn C');

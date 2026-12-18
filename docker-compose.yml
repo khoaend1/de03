@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    # Sau khi đã push lên registry, có thể thay "build: ." bằng:
+    # image: ghcr.io/<github-username>/de03:latest
+    ports:
+      - "8000:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: appdb
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: appdb
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - dbdata:/var/lib/mysql      # volume có tên để lưu dữ liệu
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  dbdata:
